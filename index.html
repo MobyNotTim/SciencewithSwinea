@@ -3813,7 +3813,7 @@ function speakList(arr){if(!('speechSynthesis' in window))return;try{window.spee
 function vHub(){
   return '<main class="scene hub" id="main">'+
    '<div class="hubcard">'+pad('<h1 class="display">Science Resource Hub</h1><p>A collection of helpful resources to reinforce the learning that\u2019s happening in Mrs. Swinea\u2019s Science Lab</p><img src="'+EARTH+'" alt="A globe, a sprouting plant, and a science flask">')+'</div>'+
-   '<div class="notes">'+note('/g/3','Third Grade','sage')+note('/g/4','Fourth Grade','teal')+note('/g/5','Fifth Grade','deep')+note('/science-fair','Science Fair','pink')+note('/arcade','Science Arcade','teal wide','Games for vocabulary, stories, and MESA')+'</div></main>'+foot()}
+   '<div class="notes">'+note('/g/3','Third Grade','sage')+note('/g/4','Fourth Grade','teal')+note('/g/5','Fifth Grade','deep')+note('/science-fair','Science Fair','pink')+note('/arcade','Science Arcade','teal wide','Games for vocabulary, stories, and MESA')+'<a class="note sage wide" href="explore/">'+star('pin')+'<span>Explore Topics<small>Learning targets and vocabulary by grade</small></span></a></div></main>'+foot()}
 function vGrade(gr){var G=GRADES[gr];
   return crumb('/','Resource Hub')+'<main class="scene" id="main"><div class="lead"><h1 class="display" tabindex="-1">'+esc(G.name)+'</h1><p>'+inl(G.text)+'</p></div>'+
    pad('<div class="notes">'+[1,2,3,4].map(function(n,i){return note('/g/'+gr+'/q/'+n,'Quarter '+QWORD[n],['sage','teal','deep','pink'][i],esc(QUARTERS[gr+'-'+n].n))}).join('')+'</div>')+'</main>'+foot()}
