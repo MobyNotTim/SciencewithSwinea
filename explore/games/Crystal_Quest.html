@@ -1,0 +1,660 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crystal Quest</title><style>
+*{box-sizing:border-box;margin:0;font-family:"Trebuchet MS",system-ui,sans-serif}html,body{height:100%;overflow:hidden;background:#0b1026;color:#fff}
+#app{display:flex;flex-direction:column;height:100%;height:100dvh;max-width:900px;margin:auto}
+header{display:flex;gap:10px;align-items:center;padding:6px 10px;font-weight:bold}header #prog{flex:1;text-align:center;letter-spacing:2px}
+header button{background:#ffffff22;border:0;border-radius:8px;color:#fff;font-size:18px;padding:4px 9px;cursor:pointer}
+#q{padding:8px 12px;text-align:center;font-size:clamp(16px,2.6vh,23px);font-weight:bold;background:#1b2450;border-radius:12px;margin:0 8px}
+#cv{flex:1;min-height:0;width:100%;touch-action:none;display:block}#note{text-align:center;min-height:1.4em;font-weight:bold;color:#ffe27a;padding:0 8px}
+#ans{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 8px 10px}
+#ans button{background:#2b3a7a;color:#fff;border:2px solid #6f86e8;border-radius:12px;padding:8px 6px;font-size:clamp(13px,2.1vh,18px);min-height:52px;cursor:pointer;overflow-wrap:anywhere}
+#ans b{display:block;color:#ffe27a;font-size:12px}#ans button.right{background:#1f8a4c;border-color:#8dffb4}#ans button.wrong{background:#a8323e;border-color:#ff9aa2}
+#over{position:fixed;inset:0;background:#05081acc;display:flex;align-items:center;justify-content:center;padding:14px}#over[hidden]{display:none}
+.card{background:#19214a;border:3px solid #ffe27a;border-radius:18px;padding:22px;max-width:460px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.card h1{font-size:30px;color:#ffe27a}.card p{margin:12px 0;line-height:1.4}.card ul{text-align:left;padding-left:18px;margin-bottom:12px;font-size:14px;line-height:1.5}
+.card select{font-size:16px;padding:6px;border-radius:8px;max-width:100%}.card button{display:block;margin:16px auto 0;font-size:20px;font-weight:bold;padding:11px 34px;border:0;border-radius:30px;background:#ffcc33;color:#222;cursor:pointer}
+</style></head><body><div id="app"><header><span id="lives"></span><span id="prog"></span><span id="score"></span><button id="snd" aria-label="Sound">🔊</button><button id="pause" aria-label="Pause">⏸</button></header>
+<div id="q"></div><canvas id="cv"></canvas><div id="note"></div><div id="ans"></div></div><div id="over"></div>
+<script>
+const RAW=`#Earth and Its Moon
+About how long does one rotation of Earth take?|24 hours|30 days|365 days|12 hours
+How long does one trip of Earth around the Sun take?|About 365 days|One day|One month|About 100 days
+About how much is Earth's axis tilted?|23.5 degrees|0 degrees|90 degrees|180 degrees
+True or false: The Moon makes its own visible light.|False|True
+About how long is the full cycle of Moon phases?|29.5 days|7 days|1 year|24 hours
+At which phase does the side facing us look dark?|New moon|Full moon|First quarter|Last quarter
+In a lunar eclipse, whose shadow falls on the Moon?|Earth's|The Sun's|Mars's|A cloud's
+In a solar eclipse, whose shadow falls on Earth?|The Moon's|Venus's|The Sun's|A comet's
+Which way does Earth rotate?|West to east|East to west|North to south|South to north
+In Maryland, when is daylight longest?|Around June|Around December|Around March|Around September
+#Solar System and Beyond
+What is the Sun?|A star|A planet|A moon|A comet
+What is the path of one object around another called?|Orbit|Axis|Phase|Galaxy
+Which planet is the hottest?|Venus|Mercury|Mars|Jupiter
+Where is the asteroid belt?|Between Mars and Jupiter|Between Earth and Venus|Past Neptune only|Next to the Sun
+Which planet is the largest?|Jupiter|Saturn|Neptune|Earth
+Which planet rotates almost on its side?|Uranus|Mars|Venus|Saturn
+A space rock that reaches Earth's surface is a...|Meteorite|Meteoroid|Meteor|Comet
+Our galaxy is called the...|Milky Way|Andromeda|Orion|Big Dipper
+Which star is also known as the North Star?|Polaris|Sirius|The Sun|Vega
+True or false: A reflecting telescope uses mirrors.|True|False
+#Earth's Structure
+Which is Earth's thin outer layer?|Crust|Mantle|Outer core|Inner core
+Why is the inner core solid?|Enormous pressure|It is very cold|It is made of ice|It is near the air
+Which system includes all of Earth's water?|Hydrosphere|Atmosphere|Biosphere|Geosphere
+A natural, inorganic solid with a crystal structure is a...|Mineral|Soil|Fossil|Humus
+The color of a mineral's powder is its...|Streak|Luster|Cleavage|Hardness
+What does the Mohs scale rank?|Scratch resistance|Weight|Color|Age
+Melted rock that reaches Earth's surface is called...|Lava|Magma|Sediment|Marble
+Which rock forms from heat and pressure without melting?|Metamorphic|Igneous|Sedimentary|Volcanic
+True or false: Fossils are most often found in sedimentary rock.|True|False
+What is decayed organic matter in soil called?|Humus|Bedrock|Clay|Lava
+#Earth's Changing Surface
+Breaking down rock at or near Earth's surface is...|Weathering|Deposition|Folding|Migration
+What does erosion do?|Moves weathered material|Melts rock|Makes fossils glow|Stops rivers
+True or false: Plant cover helps reduce erosion.|True|False
+Which force produces folded mountains?|Compression|Magnetism|Buoyancy|Evaporation
+At a strike-slip fault, the blocks...|Slide sideways|Move only up|Move only down|Melt together
+The Ring of Fire circles which ocean?|Pacific|Atlantic|Indian|Arctic
+The point underground where an earthquake begins is the...|Focus|Epicenter|Crater|Plate
+What causes a tsunami?|Sudden movement of water|Strong sunlight|Falling snow|Plant roots
+In undisturbed rock layers, which is usually oldest?|The bottom layer|The top layer|The middle layer|All the same age
+A footprint is which kind of fossil?|Trace|Mold|Cast|Amber
+#Living Things
+A living thing is called an...|Organism|Object|Element|Orbit
+Which sugar do cells use for energy?|Glucose|Starch|Salt|Chlorophyll
+Which green pigment captures light?|Chlorophyll|Glucose|Pollen|Xylem
+Which carries water from roots to leaves?|Xylem|Phloem|Petals|Stigma
+A major change in body form as an animal develops is...|Metamorphosis|Migration|Germination|Pollination
+Which is the correct order for a butterfly?|Egg, larva, pupa, adult|Egg, pupa, larva, adult|Larva, egg, adult, pupa|Pupa, egg, larva, adult
+A seed begins to grow during...|Germination|Fertilization|Hibernation|Respiration
+Moving pollen to a stigma is...|Pollination|Germination|Photosynthesis|Adaptation
+True or false: Plants carry out cell respiration.|True|False
+What do fish use to take oxygen from water?|Gills|Lungs|Fins|Scales
+#Animal and Plant Behavior
+A change or cue that causes an action is a...|Stimulus|Response|Niche|Habitat
+A behavior inherited from parents is...|Instinctive|Learned|Practiced|Copied
+Sleeping-like low activity to survive winter is...|Hibernation|Migration|Tropism|Pollination
+Seasonal movement of animals that repeats is...|Migration|Hibernation|Germination|Reflection
+What do some chimpanzees use to collect termites?|A twig|A rock bowl|A shell|Their tail
+A directional plant growth response is a...|Tropism|Instinct|Migration|Stimulus
+Growing toward light is called...|Phototropism|Gravitropism|Hydrotropism|Thigmotropism
+A vine wrapping around a support is responding to...|Touch|Sound|Moisture|Darkness
+True or false: Roots usually grow with gravity, downward.|True|False
+How can hunting together help wolves?|They catch difficult prey|They never need food|They can fly|They stop migrating
+#Ecology
+The study of how organisms interact with surroundings is...|Ecology|Geology|Astronomy|Chemistry
+Blending into surroundings is called...|Camouflage|Migration|Competition|Decomposition
+Members of one species in one place make a...|Population|Community|Ecosystem|Food web
+All the populations in an area make up a...|Community|Species|Habitat|Niche
+Which is a nonliving part of an ecosystem?|Sunlight|Mushroom|Frog|Cattail
+An organism that makes its own food is a...|Producer|Consumer|Decomposer|Predator
+An animal that eats both plants and animals is an...|Omnivore|Herbivore|Carnivore|Producer
+What breaks down dead material and wastes?|Decomposers|Producers|Predators|Prey
+In a food chain, arrows point to the organism that...|Gets the energy|Is being eaten|Is the biggest|Came first
+True or false: The Sun is the first energy source in most food chains.|True|False
+#Classifying Organisms
+Grouping organisms by shared features is...|Classification|Condensation|Conservation|Competition
+Which organisms absorb nutrients and often use spores?|Fungi|Animals|Fish|Birds
+Which single-celled organisms have no nucleus?|Bacteria|Protists|Plants|Fungi
+What does a vertebrate have?|A backbone|A shell|Six legs|Feathers
+How many legs does an insect have?|Six|Eight|Four|Ten
+A spider has how many main body regions?|Two|One|Three|Five
+Which animals have hair and nurse their young?|Mammals|Reptiles|Amphibians|Fish
+True or false: A whale is a mammal.|True|False
+Which group has dry, scaly skin and breathes with lungs?|Reptiles|Fish|Amphibians|Insects
+A shark's skeleton is made of...|Cartilage|Bone|Shell|Scales
+#Forces and Motion
+What is a force?|A push or a pull|A kind of matter|A unit of time|A type of rock
+A cart is pulled 4 N left and 4 N right. Starting at rest, it...|Stays still|Moves left|Moves right|Spins
+True or false: Weight changes on the Moon, but mass stays the same.|True|False
+Which force opposes sliding between surfaces?|Friction|Magnetism|Buoyancy|Inertia
+A runner goes 18 meters in 3 seconds. Average speed?|6 m/s|15 m/s|54 m/s|21 m/s
+What does inertia mean?|Resisting a change in motion|Floating on water|Pulling magnets apart|Making heat
+Two north poles brought close together will...|Repel|Attract|Melt|Do nothing
+With the same push, which wagon changes speed more?|The one with less mass|The one with more mass|Both the same|Neither can move
+A ramp is which simple machine?|Inclined plane|Pulley|Lever|Wheel and axle
+In a wheelbarrow, what is in the middle?|The load|The fulcrum|The effort|Nothing
+#Matter
+Matter is anything that...|Has mass and takes up space|Gives off light|Makes sound|Can be seen
+A block is 5 cm x 3 cm x 2 cm. What is its volume?|30 cubic cm|10 cubic cm|15 cubic cm|25 cubic cm
+Which tool measures mass?|Balance|Thermometer|Ruler|Compass
+Which particle is outside the nucleus?|Electron|Proton|Neutron|Molecule
+What is the symbol for iron?|Fe|Ir|I|In
+How many atoms are in one water molecule?|Three|Two|One|Six
+Which elements make up table salt?|Sodium and chlorine|Hydrogen and oxygen|Carbon and oxygen|Iron and sand
+True or false: Water is an element.|False|True
+How could you separate iron pieces from sand?|Use a magnet|Freeze it|Add sugar|Shine light on it
+Salt dissolved in water is a...|Solution|Element|Gas|Single atom
+#Changes in Matter
+Which is a physical change?|Tearing paper|Rusting iron|Burning wood|Baking soda with vinegar
+What makes a chemical change different?|New substances form|Only shape changes|Nothing changes|Only size changes
+Which state has a fixed shape?|Solid|Liquid|Gas|Vapor
+Which state spreads to fill all available space?|Gas|Solid|Liquid|Ice
+A solid changing to a liquid is...|Melting|Freezing|Boiling|Condensation
+A gas changing to a liquid is...|Condensation|Melting|Freezing|Boiling
+At what temperature does water freeze?|0 °C|100 °C|32 °C|10 °C
+Which gas forms when baking soda reacts with vinegar?|Carbon dioxide|Oxygen|Hydrogen|Nitrogen
+True or false: Ice melting in a sealed jar keeps the same mass.|True|False
+Why does an open container weigh less after a gas forms?|Gas escapes|Matter is destroyed|The jar shrinks|Gravity stops
+#Natural Resources
+Which resource is nonrenewable?|Coal|Wind|Sunlight|Replanted trees
+What are the three main fossil fuels?|Coal, oil, natural gas|Wind, water, Sun|Wood, wool, cotton|Iron, sand, copper
+A solar cell changes sunlight into...|Electricity|Coal|Wind|Water
+What does moving water turn in a hydroelectric dam?|A turbine|A solar cell|A compass|A thermometer
+Geothermal energy comes from...|Heat inside Earth|Moonlight|Ocean salt|Falling leaves
+What property makes copper useful for wires?|It conducts electricity|It floats|It is clear|It dissolves
+Which resource gives us wool?|Sheep|Cotton plants|Yeast|Bacteria
+What kind of organism is yeast?|Fungus|Plant|Animal|Mineral
+True or false: Renewable resources can never run short.|False|True
+How can plant roots help soil?|Hold it in place|Turn it to coal|Wash it away|Freeze it
+#Pollution
+Garbage left where it does not belong is...|Litter|Compost|Biomass|Humus
+What is a sanitary landfill?|A planned, lined place for waste|A pile in a river|A kind of forest|A water filter
+Landfill liners and drains help protect soil and...|Groundwater|Sunlight|Rock|Wind
+An incinerator...|Burns waste|Plants trees|Cleans rivers|Makes rain
+What is a scrubber used for?|Removing pollutants|Making smog|Burying trash|Cutting trees
+Smog forms when gases react in...|Sunlight|Soil|Ice|The ocean floor
+Which gases can lead to acid rain?|Sulfur and nitrogen gases|Helium and neon|Pure oxygen|Water vapor only
+The land that drains into a body of water is a...|Watershed|Landfill|Trench|Smog zone
+True or false: Too much sediment can harm underwater plants.|True|False
+What helps reduce sediment runoff?|Plant cover|Bare slopes|More litter|Removing roots
+#Conserving Resources
+The wise use and protection of resources is...|Conservation|Pollution|Extinction|Erosion
+What are the three Rs?|Reduce, reuse, recycle|Read, write, run|Rock, rain, river|Rot, rust, remove
+Refilling a water bottle is an example of...|Reuse|Littering|Recycling|Burning
+How can you save water while brushing teeth?|Turn off the faucet|Use hot water|Brush outside|Run it longer
+What helps turn food scraps into compost?|Decomposers|Magnets|Plastic|Metal
+True or false: Recycling rules can differ from place to place.|True|False
+The place where an organism lives is its...|Habitat|Niche|Fossil|Orbit
+When a species is gone forever, it is...|Extinct|Threatened|Endangered|Protected
+Which is in greater danger of disappearing?|An endangered species|A threatened species|A common species|A farm species
+Raising animals in care to increase their numbers is...|Captive breeding|Over-fishing|Migration|Hibernation
+#Water on Earth
+About how much of Earth's surface is covered by water?|70 percent|10 percent|30 percent|100 percent
+Where is most of Earth's water?|Oceans|Rivers|Ponds|Clouds
+What is a large mass of moving ice?|Glacier|Geyser|Delta|Spring
+Water vapor cooling into droplets is called...|Condensation|Evaporation|Precipitation|Runoff
+What drives the water cycle?|Energy from the Sun|Moonlight|Magnets|Earthquakes
+Water collected beneath Earth's surface is...|Groundwater|Salt water|Water vapor|An icecap
+The most common salt in ocean water is...|Sodium chloride|Sugar|Baking soda|Sand
+What mostly causes tides?|The Moon's gravity|Wind|Fish|Rain
+A very deep, steep crack in the ocean floor is a...|Trench|Continental shelf|Shoreline|Abyssal plain
+True or false: Rain from evaporated ocean water is salty.|False|True
+#Maryland Ecosystems
+Trees in a deciduous forest...|Lose leaves every autumn|Never lose leaves|Grow only underwater|Never have leaves
+A long, narrow deposit of sand along the ocean is a...|Barrier island|Watershed|Wetland|Estuary
+What do dune grass roots trap?|Sand|Fish|Salt water|Shells
+Maryland's two main rivers are the Potomac and the...|Susquehanna|Mississippi|Hudson|Colorado
+The area between the high and low tide marks is the...|Intertidal zone|Abyssal plain|Deciduous forest|Watershed
+Where does fresh water mix with salt water?|An estuary|A bog|A glacier|A well
+Bottom-dwelling organisms like oysters are called...|Benthos|Plankton|Producers|Predators
+True or false: The Chesapeake Bay watershed crosses six states.|True|False
+What can too many nutrients in the bay cause?|Algae out of control|Cleaner water|Fewer tides|More islands
+Which action helps restore the bay?|Planting trees|Draining wetlands|Over-fishing|Dumping trash
+#Electricity and Magnetism
+Which particle has a negative charge?|Electron|Proton|Neutron|Nucleus
+What do like charges do?|Repel|Attract|Disappear|Melt
+A constant flow of electrons is called...|Electric current|Static electricity|Voltage|A magnetic field
+Which material is a good conductor?|Copper|Rubber|Plastic|Cloth
+True or false: A bulb lights when the circuit is open.|False|True
+One bulb burns out in a series circuit. The others...|All go out|Get brighter|Stay on|Blink
+In which circuit does each device have its own loop?|Parallel|Series|Open|Static
+Where is a magnet's force strongest?|At the poles|In the middle|Everywhere equally|Far away
+How can you make an electromagnet stronger?|Add more coils of wire|Turn off the current|Use fewer coils|Remove the iron bar
+What does a generator do?|Changes motion into electricity|Changes light into sound|Changes heat into magnets|Stops electrons
+#Heat
+All matter is made of...|Atoms and molecules|Heat and light|Rocks and soil|Waves and sound
+True or false: Particles in a solid are not moving at all.|False|True
+The energy of moving particles is called...|Heat energy|Sound|Magnetism|Gravity
+With equal flames, which pot of water boils first?|The small pot|The large pot|Both together|Neither pot
+A propane grill changes which energy into heat?|Stored chemical|Sound|Motion|Electrical
+At what temperature does water boil?|100 °C|0 °C|50 °C|212 °C
+Heat always moves from...|Warmer to cooler|Cooler to warmer|Solid to gas only|Floor to ceiling only
+A hot wok heating vegetables is an example of...|Conduction|Radiation|Convection|Evaporation
+How does the Sun's energy reach Earth?|Radiation|Conduction|Convection|Friction
+Which is a good insulator of heat?|Wood|Iron|Copper|Aluminum
+#Light and Sound
+Light and sound both travel as...|Waves|Solids|Crystals|Magnets
+Airless space is called a...|Vacuum|Prism|Trough|Lens
+Which color has the longest visible wavelength?|Red|Violet|Green|Blue
+The highest part of a wave is the...|Crest|Trough|Frequency|Pitch
+The bouncing back of light from a surface is...|Reflection|Refraction|Absorption|Vibration
+The bending of light as it enters another material is...|Refraction|Reflection|Radiation|Compression
+Which lens is thicker in the center?|Convex|Concave|Flat|Prism
+True or false: Sound can travel through a vacuum.|False|True
+Sound travels fastest through which material?|Iron|Air|Water|Wood
+Hitting a drum harder makes the sound...|Louder|Quieter|Stop|Invisible
+#Weather and Climate
+The condition of the air at a certain place and time is...|Weather|Climate|Season|Equator
+Which tool measures temperature?|Thermometer|Rain gauge|Wind vane|Hygrometer
+What is humidity?|Water vapor in the air|The speed of wind|The height of land|Ice in a cloud
+Which precipitation is balls of ice from thunderstorms?|Hail|Snow|Rain|Sleet
+True or false: A wind vane points to where the wind comes from.|True|False
+Which clouds are white and puffy with flat bottoms?|Cumulus|Cirrus|Stratus|Cumulonimbus
+Cumulonimbus clouds are also called...|Thunderheads|Fog banks|Snow drifts|Jet trails
+The usual weather of an area over a long time is its...|Climate|Forecast|Precipitation|Humidity
+Where is the climate usually warmest?|Near the equator|Near the North Pole|On high mountains|Near the South Pole
+Most of the United States has which kind of climate?|Temperate|Polar|Tropical|Tundra
+`;
+// ===== numbers to change =====
+const LIVES=3, GOALS=[3,4,5]; // lives, correct answers needed in levels 1,2,3
+// =============================
+const BANK={};{let k;for(const l of RAW.trim().split('\n')){if(l[0]==='#'){k=l.slice(1);BANK[k]=[];}else{const p=l.split('|');BANK[k].push({q:p[0],a:p[1],w:p.slice(2)});}}}
+const $=i=>document.getElementById(i);
+const cv=$('cv'),X=cv.getContext('2d');let W,H;
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;X.setTransform(d,0,0,d,0,0);}
+addEventListener('resize',size);
+const rnd=(a,b)=>a+Math.random()*(b-a),shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+let AC,mute=false;
+function tone(f,d=.12,type='square',v=.06,slide=0,at=0){if(mute||!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d);}
+const sfx={good(){[523,659,784].forEach((f,i)=>tone(f,.14,'triangle',.12,0,i*.08))},bad(){tone(200,.35,'sawtooth',.09,-130)},win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.12,0,i*.13))},tap(){tone(440,.05)},hit(){tone(90,.25,'square',.12,-50)}};
+let parts=[],shakeT=0;
+function burst(x,y,color,n=26,sp=260){for(let i=0;i<n;i++){const a=rnd(0,6.28),s=rnd(40,sp);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rnd(.4,1),c:color,r:rnd(2,6)});}}
+function drawParts(dt){parts=parts.filter(p=>(p.t-=dt)>0);for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=240*dt;X.globalAlpha=Math.min(1,p.t*2);X.fillStyle=p.c;X.beginPath();X.arc(p.x,p.y,p.r,0,7);X.fill();}X.globalAlpha=1;}
+const S={mode:'title',level:0,score:0,lives:LIVES,done:0,streak:0,q:null,choices:[],deck:[],missed:new Map(),pool:[],wait:0};
+function nextQ(){if(!S.deck.length)S.deck=shuffle(S.pool.slice());S.q=S.deck.pop();S.choices=shuffle([S.q.a,...S.q.w]);if(S.choices.length===2)S.choices=['True','False'];
+ $('q').textContent=S.q.q;const A=$('ans');A.innerHTML='';A.style.gridTemplateColumns=GAME.cols?GAME.cols(S.choices.length):'';
+ S.choices.forEach((c,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+'ABCD'[i]+'</b><span></span>';b.lastChild.textContent=c;b.onclick=()=>GAME.pick(i);A.appendChild(b);});
+ $('note').textContent='';GAME.ask&&GAME.ask();}
+// score one answer; returns true when right
+function grade(i,bonus=0){const ok=S.choices[i]===S.q.a,bs=$('ans').children;[...bs].forEach((b,j)=>{b.disabled=true;if(S.choices[j]===S.q.a)b.className='right';else if(j===i)b.className='wrong';});
+ if(ok){S.streak++;S.done++;S.score+=100*(S.level+1)+Math.round(bonus)+25*(S.streak-1);sfx.good();$('note').textContent=S.streak>1?'Correct! '+S.streak+' in a row':'Correct!';}
+ else{S.streak=0;S.lives--;S.missed.set(S.q.q,S.q.a);S.deck.unshift(S.q);sfx.bad();shakeT=.4;$('note').textContent=(i<0?'Too slow! ':'Not quite. ')+'Answer: '+S.q.a;}
+ hud();return ok;}
+// after the feedback pause: lose, level up, win or next question
+function after(sec){S.mode='feedback';S.wait=sec;}
+function advance(){if(S.lives<=0)return end(false);if(S.done>=GOALS[S.level]){if(S.level===2)return end(true);S.level++;S.done=0;S.lives=Math.min(LIVES,S.lives+1);sfx.win();return card('Level '+(S.level+1),GAME.levels[S.level],'Go!',()=>{play();GAME.level();nextQ();});}play();nextQ();}
+function hud(){$('lives').textContent='❤️'.repeat(Math.max(0,S.lives))+'🖤'.repeat(LIVES-Math.max(0,S.lives));$('score').textContent='⭐ '+S.score;$('prog').textContent='L'+(S.level+1)+' '+'●'.repeat(Math.min(S.done,GOALS[S.level]))+'○'.repeat(Math.max(0,GOALS[S.level]-S.done));}
+function play(){S.mode='play';$('over').hidden=true;}
+function card(title,text,btn,fn,extra){S.mode=S.mode==='title'?'title':'card';const o=$('over');o.hidden=false;o.innerHTML='<div class="card"><h1></h1><p></p>'+(extra||'')+'<button id="go"></button></div>';o.querySelector('h1').textContent=title;o.querySelector('p').textContent=text;$('go').textContent=btn;$('go').onclick=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();sfx.tap();fn();};}
+function best(v){const k='best_'+GAME.title;try{if(v!==undefined&&v>(+localStorage.getItem(k)||0))localStorage.setItem(k,v);return +localStorage.getItem(k)||0;}catch(e){return v||0;}}
+function title(){S.mode='title';const names=Object.keys(BANK);card(GAME.title,GAME.how,'Play',()=>start($('ch').value),'<label>Chapter <select id="ch"><option value="*">All chapters</option>'+names.map(n=>'<option>'+n+'</option>').join('')+'</select></label>');}
+function start(ch){S.pool=ch==='*'?Object.values(BANK).flat():BANK[ch];Object.assign(S,{level:0,score:0,lives:LIVES,done:0,streak:0,deck:[]});S.missed=new Map();parts=[];size();hud();play();GAME.level();nextQ();}
+function end(won){const b=best(S.score);S.mode='end';won?sfx.win():sfx.bad();const o=$('over');o.hidden=false;
+ o.innerHTML='<div class="card"><h1></h1><p></p><ul></ul><button id="again">Play again</button></div>';o.querySelector('h1').textContent=won?GAME.winText:GAME.loseText;o.querySelector('p').textContent='Score '+S.score+' · Best '+b+(S.missed.size?' · Review these:':' · Nothing missed!');
+ for(const [q,a] of S.missed){const li=document.createElement('li');li.textContent=q+' → '+a;o.querySelector('ul').appendChild(li);}$('again').onclick=title;S.mode='end';}
+function pause(){if(S.mode==='play'||S.mode==='feedback'){S.was=S.mode;S.mode='pause';card('Paused','Take a breath.','Resume',()=>{S.mode=S.was;$('over').hidden=true;});S.mode='pause';}else if(S.mode==='pause'){S.mode=S.was;$('over').hidden=true;}}
+$('pause').onclick=pause;$('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'🔇':'🔊';};
+addEventListener('keydown',e=>{if(e.key==='p'||e.key==='Escape')return pause();if(S.mode!=='play')return;const i='1234'.indexOf(e.key),j='abcd'.indexOf(e.key.toLowerCase());const k=i>=0?i:j;if(e.key.length===1&&k>=0&&k<S.choices.length){e.preventDefault();GAME.pick(k);}else GAME.key&&GAME.key(e);});
+let last=0,T=0;
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;const live=S.mode==='play'||S.mode==='feedback';if(live||S.mode==='title')T+=dt;
+ X.save();if(shakeT>0){shakeT-=dt;X.translate(rnd(-8,8),rnd(-8,8));}X.clearRect(-20,-20,W+40,H+40);GAME.draw(live?dt:0);drawParts(live||S.mode==='end'?dt:0);X.restore();
+ if(S.mode==='feedback'&&(S.wait-=dt)<=0)advance();requestAnimationFrame(frame);}
+function ell(x,y,rx,ry,c){X.fillStyle=c;X.beginPath();X.ellipse(x,y,rx,ry,0,0,7);X.fill();}
+function poly(pts,c){X.fillStyle=c;X.beginPath();pts.forEach((p,i)=>i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1]));X.closePath();X.fill();}
+function boot(){size();title();requestAnimationFrame(frame);}
+
+// painted sprites (SVG), viewBox 200x240, feet at y=228
+const ART={};
+(()=>{const O='#1c1633';
+const G=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const DEFS='<defs>'+G('red','#ff6b78','#9c1f45')+G('pur','#a97bff','#3d2388')+G('grn','#6fdc86','#1c6a45')+G('org','#ffc04d','#c05a12')+G('steel','#f4f8ff','#7f8fb8')+G('skin','#ffd9b0','#d99262')+G('wood','#c98a52','#6b3d1f')+G('gold','#fff2a0','#d99a14')+G('rock','#c3bfd4','#5d5872')+G('troll','#a8c96a','#4a6b33')+G('blue','#8fe6ff','#2a6fc9')+G('dark','#4a4f7a','#1d2040')+G('wing','#c23a62','#5a1438')+'</defs>';
+const S=(body,sk)=>`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 200 240">${sk?DEFS.replace(G('skin','#ffd9b0','#d99262'),G('skin',sk[0],sk[1])):DEFS}<g stroke="${O}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
+const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,E=(x,y,a,b,f,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`,N='stroke="none"';
+const R=(x,y,w,h,f,r=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const eye=(x,y,r=7,i='#2b2350')=>C(x,y,r,'#fff')+C(x+1,y+1,r*.55,i,N)+C(x-1,y-2,r*.22,'#fff',N);
+const legs=R(74,176,22,48,'url(#dark)')+R(106,176,22,48,'url(#dark)')+P('M68 230q0-16 16-16h14v16z','url(#wood)')+P('M104 230v-16h16q16 0 16 16z','url(#wood)');
+const SKINS=[['#ffe4cc','#eab08a'],['#ffd9b0','#d99262'],['#e8b98a','#b9784a'],['#c68c5e','#8f5a35'],['#9a6440','#66391f'],['#6e442c','#43261a']];
+const HAIRS=['#1f1a1c','#5a331d','#a8632c','#f0c860','#c8412b','#3d7be0','#9b55d6'];
+const STYLES=['Short','Curly','Afro','Puffs','Braids','Locs','Long','Ponytail','Buzz','None'];
+const OUT=['steel','pur','grn','org'],SLEEVE=['#aab8dc','#7a4fd0','#2f9e5a','#e08a1e'];
+const arm=(x1,y1,x2,y2,f)=>P(`M${x1} ${y1}Q${(x1+x2)/2} ${y1+22} ${x2} ${y2}`,'none',`stroke="${O}" stroke-width="22"`)+P(`M${x1} ${y1}Q${(x1+x2)/2} ${y1+22} ${x2} ${y2}`,'none',`stroke="${f}" stroke-width="15"`)+C(x2,y2,10,'url(#skin)');
+function makeHero(n,L){const h=HAIRS[L.color],st=STYLES[L.style],girl=L.gender===0;
+ const dot=(x,y,r)=>C(x,y,r,h),row=(pts,r)=>pts.map(([x,y])=>dot(x,y,r)).join('');
+ const strand=(x,dx)=>[0,1,2,3,4,5].map(i=>E(x+dx*i,88+i*12,9-i*.5,8,h)).join('')+C(x+dx*6,161,5,'url(#gold)');
+ const cap=P('M62 84Q56 42 100 42t38 42q-6-22-24-28-18 18-52 14z',h);
+ let back='',front='';
+ if(st==='Short')front=cap;
+ if(st==='Curly'){back=row([[62,70],[138,70],[60,92],[140,92]],15);front=row([[68,62],[82,50],[100,46],[118,50],[132,62]],13);}
+ if(st==='Afro'){back=C(100,68,56,h);front=row([[70,60],[84,50],[100,47],[116,50],[130,60]],11);}
+ if(st==='Puffs'){back=C(58,48,24,h)+C(142,48,24,h);front=cap;}
+ if(st==='Braids'){back=strand(62,-2.5)+strand(138,2.5);front=cap;}
+ if(st==='Locs'){back=[58,68,132,142,50,150].map((x,i)=>P(`M${x<100?x+10:x-10} 58Q${x} 90 ${x+(x<100?-4:4)} ${i>3?122:142}`,'none',`stroke="${O}" stroke-width="15"`)+P(`M${x<100?x+10:x-10} 58Q${x} 90 ${x+(x<100?-4:4)} ${i>3?122:142}`,'none',`stroke="${h}" stroke-width="9"`)).join('');front=cap+row([[74,56],[90,48],[108,48],[124,56]],8);}
+ if(st==='Long'){back=P('M60 78Q56 38 100 38t40 40l14 74q-18 12-34 0H80q-16 12-34 0z',h);front=cap;}
+ if(st==='Ponytail'){back=P('M120 50q50-8 46 50-2 28-22 44 10-34-6-50t-24-20z',h);front=cap+C(132,56,7,'url(#red)');}
+ if(st==='Buzz')front=P('M64 80Q60 46 100 46t36 34q-12-18-36-18t-36 18z',h,'opacity=".8"');
+ const lash=girl?P('M77 77l-7-5M125 77l7-5','none'):'';
+ const face=C(100,82,36,'url(#skin)')+eye(87,82)+eye(115,82)+lash+P('M90 101q11 9 22 0','none')+C(76,97,6,'#ff6f7f',N+' opacity=".4"')+C(126,97,6,'#ff6f7f',N+' opacity=".4"');
+ const body=girl?P('M58 196 76 122q24-14 50 0l18 74q-44 18-86 0z',`url(#${OUT[n]})`):P('M66 188 74 122q26-14 54 0l8 66q-35 14-70 0z',`url(#${OUT[n]})`);
+ const sl=SLEEVE[n];
+ const HAT=[P('M66 58q34-18 68 0l-2 10q-32-15-64 0z','url(#gold)')+P('M100 34l9 14-9 10-9-10z','url(#red)'),
+  P('M52 56Q100 36 150 54q-20 12-50 10T52 56z','url(#pur)')+P('M72 50Q94 0 142 2q-18 12-14 48-30 8-56 0z','url(#pur)')+P('M103 20l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z','url(#gold)'),
+  P('M62 60q10-32 50-30t30 30q-40-16-80 0z','url(#grn)')+P('M126 38q14-30 38-28-4 28-30 36z','url(#red)'),
+  E(100,52,46,13,'url(#org)')+P('M74 52q2-28 28-28t26 28z','url(#org)')+P('M120 36Q146-2 176 14q-20 6-22 14t-28 20z','url(#red)')][n];
+ const gear=[arm(128,130,158,148,sl)+P('M152 142 166 40l8-12 6 14-14 104z','url(#steel)')+R(140,140,38,10,'url(#gold)')+P('M40 126q30-12 54 0v30q-4 30-27 40-23-10-27-40z','url(#red)')+P('M67 138l7 16 16 2-12 11 3 17-14-9-14 9 3-17-12-11 16-2z','url(#gold)'),
+  arm(128,130,160,146,sl)+R(156,62,10,164,'url(#wood)')+C(161,50,19,'url(#blue)')+C(155,44,5,'#fff',N)+arm(74,130,52,166,sl),
+  arm(128,130,154,152,sl)+P('M150 82q56 68 0 140','none','stroke="#8a5228" stroke-width="10"')+P('M150 82v140','none','stroke="#eee" stroke-width="2"')+arm(74,130,56,168,sl),
+  E(104,172,30,34,'url(#wood)')+C(104,168,10,O)+P('M122 150l44-52','none','stroke="#8a5228" stroke-width="12"')+R(158,82,20,22,'url(#wood)')+arm(74,130,92,168,sl)+arm(128,130,134,150,sl)][n];
+ const cape=[P('M70 122Q30 170 36 214q34-4 46-20z','url(#red)'),'',P('M132 108l26-42 14 9-24 46z','url(#wood)')+P('M156 66l2-18 8 14 12-8-4 22z','url(#red)'),''][n];
+ return S(back+cape+legs+body+R(70,160,62,12,'url(#wood)')+R(92,157,18,18,'url(#gold)',3)+face+front+(L.hat?HAT:'')+gear,SKINS[L.skin]);}
+const img=svg=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);return i;};
+const LOOKS=[{gender:1,skin:1,style:0,color:1,hat:1},{gender:0,skin:4,style:3,color:0,hat:1},{gender:0,skin:0,style:4,color:4,hat:1},{gender:1,skin:5,style:2,color:0,hat:1}];
+ART.o0=S(P('M30 132h116q34 0 34 46t-34 48H30z','url(#wood)')+E(36,179,30,47,'#e8b878')+E(36,179,20,32,'none','stroke="#8a5228"')+E(36,179,9,15,'none','stroke="#8a5228"')+P('M80 148h60M92 178h70M76 206h54','none','opacity=".45"')+P('M120 132q4-34 34-36-2 28-34 36z','url(#grn)')+eye(92,164,10)+eye(128,164,10)+P('M98 192q12-10 24 0','none'));
+ART.o1=S(R(20,206,164,18,'url(#wood)',9)+E(100,140,60,70,'url(#wood)')+E(100,164,36,44,'#f0d3a4')+P('M42 116Q8 150 34 194q18-24 22-48zM158 116q34 34 8 78-18-24-22-48z','url(#wood)')+P('M50 92 44 40l36 30q20-8 40 0l36-30-6 52z','url(#wood)')+eye(74,106,24,'#e79a1a')+eye(126,106,24,'#e79a1a')+P('M90 126h20l-10 22z','url(#gold)')+P('M74 210v10M90 210v10M110 210v10M126 210v10','none','stroke="#e8a23a" stroke-width="7"'));
+ART.o2=S(R(16,110,18,118,'url(#wood)')+R(166,110,18,118,'url(#wood)')+P('M26 124q74 60 148 0M26 172q74 62 148 0','none','stroke="#d9b36c" stroke-width="7"')+[0,1,2,3,4,5].map(i=>{const x=36+i*22,y=188+Math.sin((i+.5)/6*3.14)*26;return `<rect x="${x}" y="${y}" width="19" height="14" rx="3" fill="url(#wood)" transform="rotate(${(2.5-i)*7} ${x+9} ${y+7})"/>`}).join(''));
+ART.o3=S(R(60,180,30,46,'url(#troll)')+R(112,180,30,46,'url(#troll)')+P('M40 196Q26 100 100 96t62 100q-60 22-122 0z','url(#troll)')+P('M62 176h78l-8 30-14-12-18 16-14-16-18 10z','url(#wood)')+P('M58 82 22 60q2 38 38 46zM144 82l36-22q-2 38-38 46z','url(#troll)')+E(101,86,50,44,'url(#troll)')+eye(82,76,9)+eye(120,76,9)+P('M62 58l32 12M140 58l-32 12','none','stroke-width="7"')+E(101,94,12,15,'url(#troll)')+P('M76 112q25 14 50 0','none')+P('M80 112l5-16 6 18zM112 114l6-18 5 16z','#fff')+P('M168 224 150 120q18-22 36-6l-6 108z','url(#wood)')+E(160,160,16,18,'url(#troll)'));
+ART.o4=S(P('M30 228V100q0-78 70-78t70 78v128z','url(#rock)')+P('M50 228V104q0-58 50-58t50 58v124z','url(#dark)')+P('M50 130h100M50 184h100','none','stroke="#8f98b8" stroke-width="10"')+C(128,156,11,'url(#gold)')+[[78,96],[122,96],[100,76],[76,160],[104,208]].map(([x,y],i)=>P(`M${x} ${y-12}v24M${x-9} ${y-6}l18 ${i%2?14:-2}`,'none','stroke="#7de8ff" stroke-width="5"')).join(''));
+const bat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">`+P('M-12 0Q-40-34-62-10q14 0 14 16 12-8 18 6 10-8 18 2zM12 0q28-34 50-10-14 0-14 16-12-8-18 6-10-8-18 2z','url(#pur)')+P('M-14-12l2-20 12 12 12-12 2 20z','url(#dark)')+E(0,0,18,20,'url(#dark)')+eye(-7,-4,6,'#c01b3a')+eye(8,-4,6,'#c01b3a')+P('M-6 9l3 7 3-7 3 7 3-7','#fff')+'</g>';
+ART.o5=S(bat(62,70,.9)+bat(132,126,1.2)+bat(66,178,.8));
+ART.o6=S(R(68,170,26,56,'url(#steel)')+R(110,170,26,56,'url(#steel)')+P('M54 180 60 92h84l8 88z','url(#steel)')+C(58,100,22,'url(#rock)')+C(146,100,22,'url(#rock)')+R(66,30,72,66,'url(#steel)',26)+R(78,56,48,16,O)+C(90,64,4,'#ffcf3a',N)+C(114,64,4,'#ffcf3a',N)+P('M94 32q-6-28 38-24-20 8-18 24z','url(#pur)')+P('M102 112l22 22-22 30-22-30z','url(#blue)')+R(164,34,10,192,'url(#wood)')+P('M150 40q20-40 40 0-10 2-12 24h-16q-2-22-12-24z','url(#steel)'));
+ART.o7=S(R(58,214,84,14,'url(#gold)')+E(100,116,68,98,'url(#gold)')+E(100,116,52,82,'url(#blue)')+P('M66 92q10-40 44-52M64 122q2-12 6-18','none','stroke="#fff" stroke-width="8" opacity=".7"')+P('M80 176v-56q20-30 40 0v56z','url(#pur)','opacity=".75"')+C(100,22,12,'url(#red)'));
+ART.o8=S([[20,190],[64,140],[108,92],[140,42]].map(([x,y])=>P(`M${x} ${y}h56l-12 24h-34z`,'url(#rock)')+R(x-2,y-8,60,12,'url(#steel)')).join('')+P('M70 22 44 80h22l-12 48 44-66H74l18-40z','url(#gold)'));
+ART.o9=S(P('M112 118Q130 20 196 26q-16 16-14 34t-20 22q-6 18-24 20z','url(#wing)')+P('M120 188q64 34 68-18l12-4-14-20-12 22q-12 28-44 2z','url(#red)')+E(112,170,56,52,'url(#red)')+E(100,182,32,38,'url(#gold)')+P('M76 164q24 8 48 0M72 184q28 10 56 0M78 204q22 8 44 0','none','opacity=".4"')+R(68,204,30,24,'url(#red)',11)+R(126,204,30,24,'url(#red)',11)+P('M74 150Q40 130 46 80l42 4q-2 36 26 56z','url(#red)')+P('M64 44 66 6l20 34zM92 46l30-28-8 40z','url(#gold)')+E(72,70,40,36,'url(#red)')+E(38,82,30,22,'url(#red)')+C(20,76,4,O)+C(34,72,4,O)+eye(70,58,11,'#c98a00')+eye(96,60,9,'#c98a00')+P('M52 42l30 10','none','stroke-width="7"')+P('M16 94q22 14 48 4','none')+P('M26 98l4 10 6-9M44 101l5 9 5-11','#fff'));
+ART.gem=S(P('M100 40 156 100 100 210 44 100z','url(#blue)')+P('M44 100h112M100 40 76 100l24 110 24-110z','none','stroke="#e6fbff"'));
+for(const k in ART)ART[k]=img(ART[k]);LOOKS.forEach((L,n)=>ART['h'+n]=img(makeHero(n,L)));
+ART.kit={makeHero,img,LOOKS,SKINS,HAIRS,STYLES};})();
+// ===== numbers to change =====
+const HEARTS=5;            // hearts at the start (quest)
+const DC=[[8,11],[10,13],[12,15]]; // easiest and hardest target in each level
+// =============================
+const GAME=(()=>{
+const ST=['Strength','Intelligence','Dexterity','Charisma'],IC=['💪','🧠','🏹','💬'];
+const HEROES=[['Knight','#d83b52'],['Wizard','#7a4fd0'],['Ranger','#2f9e5a'],['Bard','#e08a1e']];
+// each challenge: name, picture, story, one action per stat (in ST order), which stat is the easy way
+const Q=[
+[['Fallen Log','🪵','A huge log blocks the forest path.',['Lift it','Find a weak spot','Leap over it','Ask a beaver for help'],0],
+ ['Riddle Owl','🦉','An owl will not let you pass without solving its riddle.',['Shake its tree','Solve the riddle','Slip past quietly','Compliment its feathers'],1],
+ ['Rickety Bridge','🌉','A wobbly bridge stretches over a river.',['Pull the ropes tight','Study the safe boards','Balance across','Cheer on your courage'],2]],
+[['Cave Troll','🧌','A grumpy troll guards the crystal cave.',['Arm wrestle him','Trick him with a puzzle','Sneak by','Make him laugh'],3],
+ ['Stone Door','🚪','A heavy door is covered in strange runes.',['Push it open','Decode the runes','Squeeze through a crack','Sing the password'],1],
+ ['Bat Swarm','🦇','Hundreds of bats swoop down from the dark.',['Swing your torch','Predict their path','Dodge and roll','Calm them with a song'],2]],
+[['Tower Guard','🛡️','A suit of living armor blocks the tower stairs.',['Knock it over','Find its off switch','Dart between its legs','Convince it to rest'],0],
+ ['Magic Mirror','🪞','A mirror shows a hundred false doorways.',['Smash the fakes','Reason out the real one','Feel for a draft','Charm the mirror'],1],
+ ['Sky Stairs','🌩️','Floating steps flicker in a storm.',['Haul yourself up','Time the pattern','Jump step to step','Rally your spirit'],2],
+ ['The Dragon','🐉','The dragon guards the Crystal of Knowledge!',['Hold your shield firm','Use what you learned','Snatch the crystal','Make peace'],3]]];
+let hero=0,stats=[0,0,0,0],room=0,phase='',die=20,spin=0,act=0,need=0,dcs=[],fx='';
+const E=()=>Q[S.level][room];
+const WHY={};{const w=`Rotation is Earth spinning once on its axis. One spin gives us one day and night.
+A trip around the Sun is a revolution, and it takes one year.
+Earth leans a little, less than a quarter of the way to lying on its side. That lean gives us seasons.
+We see the Moon because sunlight bounces off it.
+The phases repeat about once a month as we see different amounts of the Moon's lit half.
+When the Moon is between Earth and the Sun, its lit side faces away from us. That is the new moon.
+In a lunar eclipse, Earth sits between the Sun and Moon, so Earth blocks the light.
+In a solar eclipse, the Moon moves in front of the Sun and casts its shadow on us.
+The Sun seems to rise in the east because Earth spins toward the east.
+In June the Northern Hemisphere tilts toward the Sun, so days are long.
+The Sun is a huge ball of hot gas that makes its own light, like the other stars.
+Planets follow curved paths around the Sun called orbits.
+Venus has thick clouds that trap heat, so it is hotter than the planet closest to the Sun.
+The belt of rocks lies after the fourth planet and before the fifth.
+The fifth planet from the Sun is so big that all the other planets could fit inside it.
+Uranus is tipped so far over that it seems to roll along its orbit.
+It is a meteoroid in space, a meteor while glowing, and a meteorite once it lands.
+Our solar system is in a galaxy that looks like a pale, milky band in the night sky.
+Polaris sits almost directly above the North Pole, so it barely seems to move.
+Reflecting telescopes gather light with mirrors. Refracting telescopes use lenses.
+The crust is the thin, rocky skin we live on, above the mantle and core.
+The weight of everything above squeezes the inner core so hard it cannot melt.
+Hydro means water, so this sphere holds oceans, rivers, ice and groundwater.
+Minerals form in nature, were never alive, and have atoms in a repeating pattern.
+Rubbing a mineral on a tile leaves a line of powder called its streak.
+On the Mohs scale, a harder mineral can scratch a softer one.
+It is called magma underground and lava once it comes out.
+Metamorphic means changed. Heat and pressure change the rock while it stays solid.
+Layers of sediment gently bury remains, which lets fossils form.
+Rotted plants and animals make dark, rich material called humus.
+Weathering breaks rock apart. It does not carry the pieces away.
+Erosion carries bits of rock and soil away by water, wind, ice or gravity.
+Roots and leaves hold soil and slow the water and wind.
+Folding happens when rock is squeezed together from both sides.
+Strike-slip blocks grind past each other side to side.
+Many volcanoes and earthquakes circle the largest ocean.
+The focus is underground. The epicenter is on the surface right above it.
+A quake, volcano or landslide shoves a huge amount of water, making giant waves.
+New layers settle on top of older ones.
+Trace fossils show what a living thing did, not its body.
+Organism is the science word for any living thing.
+Cells break down a simple sugar called glucose to release energy.
+Chlorophyll makes leaves green and catches sunlight for photosynthesis.
+Xylem carries water up. Phloem carries sugar around the plant.
+Meta means change. A caterpillar turning into a butterfly is an example.
+An egg hatches into a caterpillar, which forms a chrysalis before becoming an adult.
+A seed germinates when it sprouts with water and warmth.
+Pollination moves pollen to the sticky top of the flower's pistil.
+Plants release energy from sugar all the time, just as animals do.
+Gills pull dissolved oxygen out of water.
+A stimulus is the signal, and the response is what the living thing does.
+Instincts are behaviors an animal is born knowing.
+Hibernating animals slow their bodies to save energy when food is scarce.
+Animals migrate to find food, warmth or places to have young.
+Chimpanzees poke a thin stick into the mound and pull it out covered in termites.
+A tropism is a plant growing toward or away from something.
+Photo means light.
+Thigmo means touch, so a vine curls where it touches a support.
+Roots follow gravity down, which helps them find water and hold on.
+A pack can surround and chase animals too big for one wolf.
+Ecology looks at how living things and their environment affect each other.
+Camouflage colors or shapes help an animal hide.
+A population is all of one kind of living thing in one area.
+A community is all the different living populations together.
+Nonliving parts include light, water, air, rocks and temperature.
+Producers, such as plants, make food using sunlight.
+Omni means all, so these animals eat plants and meat.
+Decomposers like fungi and bacteria return nutrients to the soil.
+The arrow shows where energy goes, from the food to the eater.
+Plants capture the Sun's energy, and it passes up the chain.
+To classify means to sort into groups by what things share.
+Mushrooms and molds are fungi. They soak up food instead of eating it.
+Bacteria are tiny single cells without a nucleus.
+Vertebrates are named for vertebrae, the bones of the spine.
+Insects have three pairs of legs.
+A spider has a joined head and chest, plus an abdomen.
+Mammals have hair or fur and feed their babies milk.
+Whales breathe air and nurse their young, even though they live in water.
+Lizards, snakes and turtles are examples of this scaly group.
+Sharks have the same bendy material that is in your ears and nose.
+A force is any push or pull on an object.
+Equal forces in opposite directions are balanced, so motion does not change.
+Mass is the amount of matter. Weight depends on gravity, which is weaker on the Moon.
+Friction is the rubbing force that slows sliding things.
+Speed is distance divided by time: 18 divided by 3.
+Objects keep doing what they are doing until a force changes it.
+Matching magnetic poles push away and opposite poles pull together.
+With the same force, less mass speeds up more.
+A ramp is a flat surface set at a slant, or incline.
+In a wheelbarrow the wheel is at one end, your hands at the other, and the weight between.
+All matter has mass and volume, even air.
+Volume of a box is length times width times height: 5 x 3 x 2.
+A balance compares an object with known masses.
+Protons and neutrons are in the nucleus. Electrons move around outside it.
+Iron's symbol comes from its Latin name, ferrum.
+H2O means two hydrogen atoms and one oxygen atom.
+Table salt is sodium chloride, and the name tells you both elements.
+Water is a compound because it is made of hydrogen and oxygen joined together.
+Iron is attracted to magnets but sand is not.
+In a solution, one substance spreads evenly through another.
+A physical change changes how something looks, but it is still the same substance.
+Chemical changes make something new, such as ash or rust.
+Particles in a solid are held tightly, so it keeps its shape.
+Gas particles move freely and spread everywhere in their container.
+Heat makes a solid melt into a liquid.
+Cooling a gas turns it into droplets, like on a cold glass.
+Water turns to ice at zero on the Celsius scale.
+The fizzing bubbles are carbon dioxide.
+Melting changes the state, but no matter enters or leaves a sealed jar.
+The gas floats out of the container, so its mass is no longer on the scale.
+Nonrenewable resources take millions of years to form, like the black rock we burn.
+Fossil fuels formed from ancient living things and are burned for energy.
+Solar cells turn light straight into electric power.
+Falling water spins a wheel with blades that runs a generator.
+Geo means Earth and thermal means heat.
+Electricity moves easily through copper.
+Wool is the fleece shorn from an animal.
+Yeast is a tiny fungus that makes bread rise.
+Trees and fish can run short if we use them faster than they are replaced.
+Roots grip soil so wind and water cannot carry it away.
+Trash dropped where it does not belong is called litter.
+A sanitary landfill is built with liners and covers to keep waste contained.
+Liners stop liquid from soaking down into water under the ground.
+Incinerate means to burn to ashes.
+Scrubbers clean harmful material out of smoke before it leaves the stack.
+Sunlight drives reactions between gases that make hazy smog.
+Burning fuels releases these gases, which mix with water in the air.
+All the land whose water drains to the same place is one watershed.
+Muddy water blocks the sunlight underwater plants need.
+Roots and leaves hold soil in place when it rains.
+Conserve means to protect and use wisely.
+Use less, use things again, and turn old things into new ones.
+Using the same item again is reuse. Recycling makes it into something new.
+Water you are not using should not run down the drain.
+Bacteria and fungi break scraps down into rich compost.
+Each town decides what its recycling program can take.
+A habitat provides food, water, shelter and space.
+Extinct means none are left anywhere.
+Endangered species are closer to extinction than threatened ones.
+People breed animals in zoos and centers, then may release them.
+Water covers much more than half of Earth, but not all of it.
+Nearly all of Earth's water is salty sea water.
+A glacier is a thick river of ice that moves slowly.
+Condense means vapor turns to liquid as it cools, forming clouds.
+The Sun's heat evaporates water and keeps the cycle going.
+Water soaks into the ground and collects in spaces in soil and rock.
+The main salt in the sea is the same compound as table salt.
+The Moon pulls on the oceans, making water levels rise and fall.
+Trenches are the deepest places in the ocean.
+When water evaporates, the salt is left behind.
+Deciduous trees drop their leaves before winter.
+These sandy islands run along the coast and help protect the mainland.
+Roots hold sand so dunes can build up.
+One is the Potomac. The other flows in from the north, through Pennsylvania, into the top of the bay.
+Inter means between, so this zone is between the tides.
+An estuary is where a river meets the sea, like the Chesapeake Bay.
+Benthos live on or in the bottom.
+Rain from six states drains into the bay, plus Washington, D.C.
+Extra nutrients feed algae, which can use up oxygen when they die.
+Trees soak up nutrients and hold soil before it washes into the bay.
+Atoms have positive protons, neutral neutrons and negative electrons.
+Opposite charges attract and matching charges push apart.
+Current is electricity that keeps flowing along a path.
+Conductors let electricity pass easily. Metals are good at it.
+Current needs a closed loop with no gaps.
+A series circuit has one path, so one break stops everything.
+Parallel circuits have separate branches.
+A magnet pulls hardest at its two ends.
+More loops of wire make a stronger magnetic field.
+A generator spins magnets or wire to make current.
+Matter is built from tiny particles.
+Particles always move. In solids they vibrate in place.
+Faster particles mean more of this energy.
+Less water needs less energy to reach boiling.
+Energy saved inside the fuel is released when it burns.
+Water boils at one hundred on the Celsius scale.
+Heat flows from the hotter thing to the colder one.
+Conduction is heat passing by direct touch.
+Radiation can travel through empty space, with no touching.
+Insulators slow heat. Metals pass it quickly.
+Light and sound carry energy in waves.
+A vacuum has no particles of matter.
+Red light has the longest waves and violet the shortest.
+The top of a wave is the crest and the bottom is the trough.
+A mirror reflects light back to you.
+Refraction is why a straw looks broken in water.
+A convex lens bulges out. A concave lens caves in.
+Sound needs particles to vibrate, and a vacuum has none.
+Sound moves fastest where particles are packed tightly, especially in stiff solids.
+A harder hit makes bigger vibrations.
+Weather is what the air is like right now or today.
+A thermometer shows how hot or cold something is.
+Humid air holds a lot of water in gas form.
+Hail builds up as ice is tossed up and down inside a storm cloud.
+A wind vane's arrow points into the wind.
+Cumulus means heap, and these look like heaps of cotton.
+These tall storm clouds bring thunder and lightning.
+Climate is the pattern over many years.
+The equator gets the most direct sunlight.
+Temperate means mild, with seasons that are neither tropical nor polar.
+`.trim().split('\n');Object.values(BANK).flat().forEach((q,i)=>WHY[q.q]=w[i]);}
+const PUZ=['Rune Lock','Treasure Chest','Crystal Path'];let puz=0,seq=[],at=0,goal=0;
+function buttons(list,story,cols){S.choices=list;$('q').textContent=story;const A=$('ans');A.innerHTML='';A.style.gridTemplateColumns=cols||'';
+ list.forEach((c,i)=>{const b=document.createElement('button');b.innerHTML='<b></b><span></span>';b.firstChild.textContent=c[0];b.lastChild.textContent=c[1];b.onclick=()=>pick(i);A.appendChild(b);});}
+function hud2(){$('lives').textContent='❤️'.repeat(Math.max(0,S.lives));$('score').textContent='⭐ '+S.score;$('prog').textContent='L'+(S.level+1)+' '+'●'.repeat(room)+'○'.repeat(Q[S.level].length-room);}
+function later(sec,fn){S.next=fn;S.mode='feedback';S.wait=sec;}
+advance=()=>{S.mode='play';const f=S.next;S.next=null;f&&f();};
+function ask(){if(!S.deck.length)S.deck=shuffle(S.pool.slice());S.q=S.deck.pop();show('Earn a point: ',E()[0]+' ahead. Answer to power up!');}
+function show(lead,msg){phase='q';fx='';play();let c=shuffle([S.q.a,...S.q.w]);if(c.length===2)c=['True','False'];
+ buttons(c.map((t,i)=>['ABCD'[i],t]),lead+S.q.q);S.opts=c;$('note').textContent=msg;hud2();}
+function choosePoint(){phase='point';play();buttons(ST.map((s,i)=>[IC[i]+' '+s,'+'+stats[i]+' → +'+(stats[i]+1)]),'You earned a point! Where will it go?');}
+function actions(){phase='act';play();const e=E();buttons(e[3].map((a,i)=>[IC[i]+' '+ST[i]+' +'+stats[i],a+' (need '+dcs[i]+')']),e[2]+' What do you do?');$('note').textContent='d20 + your modifier must reach the number you need.';}
+function rollStep(i){act=i;need=dcs[i];phase='roll';buttons([['🎲','Roll the d20']],E()[3][i]+': '+ST[i]+' +'+stats[i]+', need '+need,'1fr');$('note').textContent='Roll '+Math.max(2,need-stats[i])+' or higher on the die.';}
+function enter(){const e=E(),[lo,hi]=DC[S.level];dcs=ST.map((_,i)=>i===e[4]?lo:hi-(Math.random()*2|0));ask();}
+// side challenges: a mistake here just restarts the puzzle, no hearts lost
+function puzzle(){phase='puzzle';play();const t=puz%3,n=S.level;at=0;$('note').textContent=PUZ[t]+': solve it to read the explanation.';
+ if(t===0){const R=['🔥','🌊','🌿','⭐'];seq=[...Array(3+n)].map(()=>Math.random()*4|0);buttons(R.map(r=>[r,'Rune']),'Remember this order: '+seq.map(i=>R[i]).join(' '));[...$('ans').children].forEach(b=>b.disabled=true);
+  later(2.5+n,()=>{phase='puzzle';$('q').textContent='Now tap the runes in the same order.';[...$('ans').children].forEach(b=>b.disabled=false);});}
+ else if(t===1){const a=3+(Math.random()*(8+n*4)|0),b=2+(Math.random()*(8+n*4)|0);goal=a+b;const o=shuffle([goal,goal+1,goal-1,goal+10]);seq=o;buttons(o.map(v=>['🔑',String(v)]),'The chest lock reads '+a+' + '+b+'. Which key opens it?');}
+ else{const v=new Set();while(v.size<4)v.add(10+(Math.random()*90|0));seq=[...v];buttons(seq.map(x=>['💎',String(x)]),'Cross safely: tap the crystals from smallest to largest.');}}
+function solve(i){const t=puz%3,b=$('ans').children;
+ const again=()=>{sfx.bad();$('note').textContent='Oops! Try the puzzle again.';later(1.2,puzzle);};
+ if(t===0){if(seq[at]!==i)return again();tone(400+i*120,.15,'triangle',.1);$('note').textContent=++at+' of '+seq.length;if(at<seq.length)return;}
+ else if(t===1){if(seq[i]!==goal)return again();}
+ else{if(seq[i]!==[...seq].sort((a,c)=>a-c)[at])return again();b[i].disabled=true;b[i].className='right';tone(500+at*120,.15,'triangle',.1);if(++at<4)return;}
+ puz++;sfx.good();burst(W*.5,H*.5,'#ffe27a',40);phase='explain';buttons([['📜','I am ready to try again']],'Secret scroll: '+WHY[S.q.q],'1fr');$('note').textContent='Read it carefully!';}
+function resolve(){const r=1+(Math.random()*20|0);die=r;const total=r+stats[act],ok=r===20||(r!==1&&total>=need);
+ $('note').textContent='Rolled '+r+' + '+stats[act]+' = '+total+'. '+(r===20?'Natural 20! ':r===1?'Natural 1! ':'')+(ok?'Success!':'You stumble and lose a heart.');
+ if(ok){fx='win';S.score+=100*(S.level+1)+(r===20?100:0);sfx.good();burst(W*.72,H*.5,'#ffe27a',50);later(2.2,next);}
+ else{fx='fail';S.lives--;sfx.bad();shakeT=.4;burst(W*.28,H*.6,'#ff5a5a');later(2.2,()=>S.lives<=0?end(false):ask());}hud2();}
+function next(){room++;if(room<Q[S.level].length)return enter();if(S.level===2)return end(true);S.level++;room=0;S.lives=Math.min(HEARTS,S.lives+2);sfx.win();
+ card(['','Level 2: Crystal Caves','Level 3: The Sky Tower'][S.level],'You keep your points and get 2 hearts back.','Onward!',()=>{play();enter();});}
+function pick(i){if(S.mode!=='play'||i>=S.choices.length)return;sfx.tap();
+ if(phase==='hero'){hero=i;return customize();}
+ if(phase==='point0'){stats[i]=1;sfx.good();return enter();}
+ if(phase==='puzzle'&&$('ans').children[i].disabled)return;
+ if(phase==='q'){const ok=S.opts[i]===S.q.a;[...$('ans').children].forEach((b,j)=>{b.disabled=true;if(S.opts[j]===S.q.a)b.className='right';else if(j===i)b.className='wrong';});
+  if(ok){sfx.good();S.score+=50;$('note').textContent='Correct! Power up!';hud2();later(1.1,choosePoint);}
+  else{sfx.bad();S.missed.set(S.q.q,S.q.a);S.deck.unshift(S.q);$('ans').querySelectorAll('.right').forEach(b=>b.className='');$('note').textContent='Not yet! Solve a puzzle to unlock the secret.';later(1.6,puzzle);}}
+ else if(phase==='puzzle')solve(i);
+ else if(phase==='explain')show('Try again: ','Use what you just learned.');
+ else if(phase==='point'){stats[i]++;burst(W*.28,H*.5,'#8de9ff');actions();}
+ else if(phase==='act')rollStep(i);
+ else if(phase==='roll'){phase='rolling';spin=1;$('ans').children[0].disabled=true;later(1,resolve);}}
+start=ch=>{S.pool=ch==='*'?Object.values(BANK).flat():BANK[ch];Object.assign(S,{level:0,score:0,lives:HEARTS,deck:[]});S.missed=new Map();parts=[];size();room=0;stats=[0,0,0,0];$('q').textContent='';$('ans').innerHTML='';$('note').textContent='';chooseHero();};
+function chooseHero(){phase='hero';play();buttons(HEROES.map(h=>[h[0],'Choose']),'Who will you be?');hero=0;}
+function customize(){const K=ART.kit,L=K.LOOKS[hero],o=$('over');S.mode='card';o.hidden=false;
+ o.innerHTML='<div class="card" style="padding:14px"><h1 style="font-size:22px"></h1><img id="pv" alt="Your hero" style="height:min(23vh,200px)"><div id="opts"></div><button id="go">That\'s me!</button></div>';
+ o.querySelector('h1').textContent='Design your '+HEROES[hero][0];
+ const draw=()=>{$('pv').src=K.img(K.makeHero(hero,L)).src;const box=$('opts');box.innerHTML='';
+  const row=(label,key,list,color)=>{const d=document.createElement('div');d.style.cssText='display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;margin:6px 0';d.innerHTML='<small style="width:100%">'+label+'</small>';
+   list.forEach((v,i)=>{const b=document.createElement('button'),on=L[key]===i;b.style.cssText='margin:0;border-radius:16px;cursor:pointer;font-size:13px;border:3px solid '+(on?'#ffe27a':'#56639f')+';'+(color?'width:32px;height:32px;padding:0;background:'+v:'padding:4px 10px;background:#2b3a7a;color:#fff');if(!color)b.textContent=v;b.setAttribute('aria-label',label+' '+(color?i+1:v));b.setAttribute('aria-pressed',on);b.onclick=()=>{L[key]=i;sfx.tap();draw();};d.appendChild(b);});box.appendChild(d);};
+  row('I am a','gender',['Girl','Boy']);row('Skin color','skin',K.SKINS.map(c=>c[0]==='#ffe4cc'?'#f6cdb0':c[0]),true);row('Hair style','style',K.STYLES);row('Hair color','color',K.HAIRS,true);row('Hat','hat',['Off','On']);};
+ draw();$('go').onclick=()=>{ART['h'+hero]=K.img(K.makeHero(hero,L));sfx.good();play();firstPoint();};}
+function firstPoint(){phase='point0';buttons(ST.map((s,i)=>[IC[i]+' '+s,'Put my point here']),'You have 1 character point. Where will it go?');}
+// ---- painting ----
+function sprite(k,x,y,h,o={}){const im=ART[k];if(!im.complete)return;const w=h*200/240,br=1+Math.sin(T*2.6+(o.p||0))*.015;X.save();X.translate(x,y+h*.05);
+ ell(0,0,w*.36,h*.04,'#0006');X.translate(0,-(o.lift||0));X.rotate(o.tilt||0);X.scale(2-br,br);X.globalAlpha=o.a===undefined?1:o.a;if(o.glow){X.shadowColor=o.glow;X.shadowBlur=26;}X.drawImage(im,-w/2,-h*.95,w,h);X.restore();}
+function glow(x,y,r,c){const g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');X.fillStyle=g;X.fillRect(x-r,y-r,r*2,r*2);}
+function ridge(base,amp,f,col,seed){X.fillStyle=col;X.beginPath();X.moveTo(-20,H);for(let x=-20;x<=W+30;x+=12)X.lineTo(x,base-Math.abs(Math.sin(x*f+seed))*amp-Math.sin(x*f*2.7+seed*3)*amp*.18);X.lineTo(W+30,H);X.fill();}
+function pine(x,y,h,c){X.fillStyle='#3b2a22';X.fillRect(x-h*.03,y-h*.2,h*.06,h*.2);for(let i=0;i<3;i++){const t=y-h*(.15+i*.25),w=h*(.3-i*.06);poly([[x-w,t],[x,t-h*.42],[x+w,t]],c);poly([[x,t-h*.42],[x+w,t],[x,t]],'#0002');}}
+function scene(gy){const L=S.level,sk=[['#3a8fe0','#9ad8ff','#ffe8c2'],['#0b0722','#24184f','#4b3a86'],['#140c2e','#5a2a66','#f08a6a']][L],g=X.createLinearGradient(0,0,0,gy);sk.forEach((c,i)=>g.addColorStop(i/2,c));X.fillStyle=g;X.fillRect(-20,-20,W+40,H+40);
+ if(L===0){glow(W*.8,H*.18,110,'#fff6c8cc');ell(W*.8,H*.18,22,22,'#fffbe0');for(let i=0;i<4;i++){const x=(i*W*.37+T*7)%(W+160)-80,y=H*.12+(i%3)*30;for(const [dx,dy,r] of [[0,0,22],[22,-10,26],[46,0,20],[22,6,24]])ell(x+dx,y+dy,r,r*.7,'#ffffffcc');}
+  ridge(gy-30,H*.28,.009,'#8fb6d9',1);ridge(gy-14,H*.17,.014,'#5f9c8a',4);for(let i=0;i<14;i++)pine(i*W/12,gy-4,H*.17+(i*31)%30,'#3f8a62');for(let i=0;i<5;i++)pine(i*W/3.6-20,gy+6,H*.3+(i*47)%40,i%2?'#23603f':'#2b7048');
+  X.save();X.globalAlpha=.10;for(let i=0;i<4;i++)poly([[W*.8,H*.18],[W*(.05+i*.24),gy],[W*(.17+i*.24),gy]],'#fff6c8');X.restore();}
+ else if(L===1){ridge(gy,H*.4,.011,'#1d1442',2);ridge(gy,H*.2,.023,'#2b1e58',6);for(let i=0;i<9;i++){const x=i*W/8,d=40+(i*53)%70;poly([[x-30,-20],[x+4,d],[x+28,-20]],'#120c2c');poly([[x+4,d],[x+28,-20],[x+6,-20]],'#2a1d55');}
+  for(let i=0;i<6;i++){const x=(i*W/5+18)%W,h=26+(i*29)%40,c=['#6ff3ff','#d58bff','#7dffb0'][i%3];glow(x,gy-h/2,h*1.6,c+'55');for(const [dx,k] of [[-12,.6],[0,1],[12,.45]]){poly([[x+dx-7,gy+2],[x+dx-3,gy-h*k],[x+dx+5,gy-h*k*.8],[x+dx+8,gy+2]],c);poly([[x+dx-3,gy-h*k],[x+dx+5,gy-h*k*.8],[x+dx+1,gy+2]],'#ffffff66');}}}
+ else{for(let i=0;i<50;i++)ell((i*137)%W,(i*71)%(H*.45),1.3,1.3,'#ffffff'+(Math.sin(T*2+i)>0?'cc':'55'));glow(W*.18,H*.2,90,'#ffe8ffaa');ell(W*.18,H*.2,24,24,'#fbeaff');ell(W*.18+9,H*.2-5,20,20,'#6a3a78');
+  ridge(gy-10,H*.24,.01,'#4b2a58',3);const tx=W*.56,th=H*.55;X.fillStyle='#2c1a40';X.fillRect(tx-24,gy-th,48,th);poly([[tx-34,gy-th],[tx,gy-th-60],[tx+34,gy-th]],'#4a1f55');for(let i=0;i<4;i++){glow(tx,gy-th+30+i*34,14,'#ffd36acc');X.fillStyle='#ffe39a';X.fillRect(tx-4,gy-th+22+i*34,8,15);}ridge(gy,H*.12,.02,'#2a1738',7);
+  if(T%5<.12){X.fillStyle='#ffffff44';X.fillRect(-20,-20,W+40,H+40);}for(let i=0;i<5;i++){const x=(i*W*.3+T*18)%(W+200)-100;ell(x,H*.06+(i%2)*20,80,20,'#1a0f30cc');}}
+ const f=X.createLinearGradient(0,gy,0,H);const gc=[['#5fb85a','#245c38'],['#54427a','#1c1438'],['#7a6a86','#2c2038']][L];f.addColorStop(0,gc[0]);f.addColorStop(1,gc[1]);X.fillStyle=f;X.fillRect(-20,gy,W+40,H-gy+20);X.fillStyle='#ffffff33';X.fillRect(-20,gy,W+40,3);
+ ell(W*.5,gy+(H-gy)*.55,W*.6,(H-gy)*.22,['#c9a06a66','#00000033','#00000033'][L]);for(let i=0;i<40;i++){const x=(i*97)%W,y=gy+6+(i*41)%Math.max(8,H-gy-8);if(L===0){X.fillStyle='#2f7a42';X.fillRect(x,y,2,7);X.fillRect(x+4,y+2,2,5);if(i%5===0)ell(x+10,y,3,3,i%10?'#fff':'#ffd23f');}else ell(x,y,5+i%4,3,'#ffffff1c');}}
+function d20(x,y,r){const roll=spin>0;X.save();glow(x,y,r*2.4,fx==='fail'?'#ff5a6acc':fx==='win'?'#ffe27acc':'#9a7bffaa');X.translate(x,y-(roll?Math.abs(Math.sin(spin*9))*40:0));X.rotate(roll?spin*12:Math.sin(T)*.06);
+ const p=[...Array(6)].map((_,i)=>[Math.cos(i*1.047-1.571)*r,Math.sin(i*1.047-1.571)*r]),t=[[0,-r*.56],[r*.52,r*.36],[-r*.52,r*.36]];const faces=[[p[0],p[1],t[0]],[p[1],t[1],t[0]],[p[1],p[2],t[1]],[p[2],p[3],t[1]],[p[3],t[2],t[1]],[p[3],p[4],t[2]],[p[4],p[5],t[2]],[p[5],t[0],t[2]],[p[5],p[0],t[0]]],sh=['#9d8bff','#7f6cf0','#5e49cf','#45339f','#4f3cb4','#3d2c8f','#5b47c6','#8774f5','#b6a8ff'];
+ X.strokeStyle='#e8e0ff';X.lineWidth=1.5;faces.forEach((f,i)=>{poly(f,sh[i]);X.closePath();X.stroke();});poly(t,'#7b63ee');X.closePath();X.stroke();X.fillStyle='#fff';X.shadowColor='#000';X.shadowBlur=4;X.textAlign='center';X.font='bold '+(r*.46|0)+'px Georgia';X.fillText(roll?1+(Math.random()*20|0):die,0,r*.2);X.restore();}
+function motes(){const c=['#fff7b0','#8ff6ff','#ffb37a'][S.level];for(let i=0;i<16;i++){const x=(i*83+Math.sin(T*.7+i)*30+T*6)%W,y=H*.3+((i*59)%(H*.55))+Math.sin(T*1.3+i*2)*12,a=.5+Math.sin(T*3+i)*.5;X.globalAlpha=a;glow(x,y,9,c);ell(x,y,1.8,1.8,'#fff');}X.globalAlpha=1;
+ const v=X.createRadialGradient(W/2,H*.55,Math.min(W,H)*.35,W/2,H*.55,Math.max(W,H)*.75);v.addColorStop(0,'transparent');v.addColorStop(1,'#000a');X.fillStyle=v;X.fillRect(-20,-20,W+40,H+40);}
+function panel(){X.save();X.fillStyle='#120c2acc';X.strokeStyle='#e8c66a';X.lineWidth=2;X.beginPath();X.roundRect?X.roundRect(8,8,92,82,10):X.rect(8,8,92,82);X.fill();X.stroke();X.textAlign='left';X.font='bold 14px Georgia';X.fillStyle='#fff';stats.forEach((v,i)=>{X.fillText(IC[i]+' '+ST[i].slice(0,3),15,27+i*19);X.fillStyle='#ffe27a';X.fillText('+'+v,72,27+i*19);X.fillStyle='#fff';});X.restore();}
+function nameTag(t,x,y){X.save();X.textAlign='center';X.font='bold 14px Georgia';const w=X.measureText(t).width+20;X.fillStyle='#120c2ad9';X.strokeStyle='#e8c66a';X.lineWidth=2;X.beginPath();X.roundRect?X.roundRect(x-w/2,y-14,w,21,10):X.rect(x-w/2,y-14,w,21);X.fill();X.stroke();X.fillStyle='#fff';X.fillText(t,x,y+1);X.restore();}
+return{title:'Crystal Quest',how:'Choose a hero and place your 1 character point. Answer questions to earn more points. Miss one and you solve a puzzle to unlock the explanation. Then pick an action and roll the d20: your roll plus your modifier must reach the target. A natural 20 always works and a natural 1 never does. Find the Crystal of Knowledge!',
+winText:'You won the Crystal of Knowledge! 💎',loseText:'Your hero needs a rest',levels:[''],pick,level(){},
+draw(dt){const gy=H*.8,hh=Math.min(H*.46,W*.5);scene(gy);spin=Math.max(0,spin-dt);if(phase==='rolling'&&spin>0&&Math.random()<.3)tone(rnd(200,500),.03);
+ if(S.mode==='title'){[0,1,2,3].forEach(i=>sprite('h'+i,W*(.16+i*.227),gy+10,Math.min(H*.34,W*.3),{p:i*1.6}));motes();return;}
+ if(phase==='hero'){const h=Math.min(H*.42,W*.3);[0,1,2,3].forEach(i=>{const x=W*(.14+i*.24);sprite('h'+i,x,gy,h,{p:i*1.6});nameTag(HEROES[i][0],x,gy+28);});motes();return;}
+ const hx=W*.24+(fx==='win'?W*.14:fx==='fail'?-W*.05:0);
+ sprite('h'+hero,hx,gy,hh,{lift:fx==='win'?Math.abs(Math.sin(T*8))*24:0,tilt:fx==='fail'?-.28:0,glow:fx==='win'?'#ffe27a':null});
+ const e=phase!=='point0'&&E();
+ if(e){const k='o'+(Q.slice(0,S.level).reduce((n,l)=>n+l.length,0)+room),fly=/o5|o9/.test(k)?14+Math.sin(T*3)*9:0;sprite(k,W*.75,gy,k==='o9'?hh*1.3:hh*1.05,{lift:fly,a:fx==='win'?.35:1,p:2});nameTag(e[0],W*.75,gy+28);
+  if(k==='o9'){const x=W*.5+Math.sin(T)*6;glow(W*.92,gy-20,40,'#7de8ffaa');sprite('gem',W*.93,gy,hh*.34,{lift:8+Math.sin(T*2)*5,glow:'#7de8ff'});}
+  if(phase==='roll'||phase==='rolling'||fx)d20(W*.5,H*.36,Math.min(52,H*.17));}
+ motes();panel();}};})();
+
+boot();
+</script></body></html>
