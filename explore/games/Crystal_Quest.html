@@ -635,7 +635,14 @@ function scene(gy){const L=S.level,sk=[['#3a8fe0','#9ad8ff','#ffe8c2'],['#0b0722
   ridge(gy-10,H*.24,.01,'#4b2a58',3);const tx=W*.56,th=H*.55;X.fillStyle='#2c1a40';X.fillRect(tx-24,gy-th,48,th);poly([[tx-34,gy-th],[tx,gy-th-60],[tx+34,gy-th]],'#4a1f55');for(let i=0;i<4;i++){glow(tx,gy-th+30+i*34,14,'#ffd36acc');X.fillStyle='#ffe39a';X.fillRect(tx-4,gy-th+22+i*34,8,15);}ridge(gy,H*.12,.02,'#2a1738',7);
   if(T%5<.12){X.fillStyle='#ffffff44';X.fillRect(-20,-20,W+40,H+40);}for(let i=0;i<5;i++){const x=(i*W*.3+T*18)%(W+200)-100;ell(x,H*.06+(i%2)*20,80,20,'#1a0f30cc');}}
  const f=X.createLinearGradient(0,gy,0,H);const gc=[['#5fb85a','#245c38'],['#54427a','#1c1438'],['#7a6a86','#2c2038']][L];f.addColorStop(0,gc[0]);f.addColorStop(1,gc[1]);X.fillStyle=f;X.fillRect(-20,gy,W+40,H-gy+20);X.fillStyle='#ffffff33';X.fillRect(-20,gy,W+40,3);
- ell(W*.5,gy+(H-gy)*.55,W*.6,(H-gy)*.22,['#c9a06a66','#00000033','#00000033'][L]);for(let i=0;i<40;i++){const x=(i*97)%W,y=gy+6+(i*41)%Math.max(8,H-gy-8);if(L===0){X.fillStyle='#2f7a42';X.fillRect(x,y,2,7);X.fillRect(x+4,y+2,2,5);if(i%5===0)ell(x+10,y,3,3,i%10?'#fff':'#ffd23f');}else ell(x,y,5+i%4,3,'#ffffff1c');}}
+ ell(W*.5,gy+(H-gy)*.55,W*.6,(H-gy)*.22,['#c9a06a66','#00000033','#00000033'][L]);for(let i=0;i<40;i++){const x=(i*97)%W,y=gy+6+(i*41)%Math.max(8,H-gy-8);if(L===0){X.fillStyle='#2f7a42';X.fillRect(x,y,2,7);X.fillRect(x+4,y+2,2,5);if(i%5===0)ell(x+10,y,3,3,i%10?'#fff':'#ffd23f');}else ell(x,y,5+i%4,3,'#ffffff1c');}
+ if(L===0)butterflies(gy);}
+// forest decoration: butterflies drifting along looping paths, wings opening and closing
+function butterflies(gy){const r=Math.max(7,Math.min(13,H*.028));['#ffb12e','#ff6fae','#8a6bff','#ffe14d'].forEach((c,i)=>{
+ const x=W*(.1+i*.27)+Math.sin(T*.5+i*2.1)*W*.07,y=gy*(.52+(i%2)*.2)+Math.sin(T*1.3+i)*H*.04+Math.sin(T*2.9+i*3)*4,flap=.3+Math.abs(Math.sin(T*7+i*1.7))*.7;
+ X.save();X.translate(x,y);X.rotate(Math.cos(T*.5+i*2.1)*.3);
+ for(const d of [-1,1]){X.save();X.scale(d*flap,1);ell(r*.62,-r*.35,r*.68,r*.55,'#33224a');ell(r*.62,-r*.35,r*.52,r*.4,c);ell(r*.48,r*.4,r*.48,r*.42,'#33224a');ell(r*.48,r*.4,r*.34,r*.29,c);ell(r*.75,-r*.45,r*.14,r*.14,'#fff');X.restore();}
+ ell(0,0,r*.13,r*.7,'#33224a');X.restore();});}
 function d20(x,y,r){const roll=spin>0;X.save();glow(x,y,r*2.4,fx==='fail'?'#ff5a6acc':fx==='win'?'#ffe27acc':'#9a7bffaa');X.translate(x,y-(roll?Math.abs(Math.sin(spin*9))*40:0));X.rotate(roll?spin*12:Math.sin(T)*.06);
  const p=[...Array(6)].map((_,i)=>[Math.cos(i*1.047-1.571)*r,Math.sin(i*1.047-1.571)*r]),t=[[0,-r*.56],[r*.52,r*.36],[-r*.52,r*.36]];const faces=[[p[0],p[1],t[0]],[p[1],t[1],t[0]],[p[1],p[2],t[1]],[p[2],p[3],t[1]],[p[3],t[2],t[1]],[p[3],p[4],t[2]],[p[4],p[5],t[2]],[p[5],t[0],t[2]],[p[5],p[0],t[0]]],sh=['#9d8bff','#7f6cf0','#5e49cf','#45339f','#4f3cb4','#3d2c8f','#5b47c6','#8774f5','#b6a8ff'];
  X.strokeStyle='#e8e0ff';X.lineWidth=1.5;faces.forEach((f,i)=>{poly(f,sh[i]);X.closePath();X.stroke();});poly(t,'#7b63ee');X.closePath();X.stroke();X.fillStyle='#fff';X.shadowColor='#000';X.shadowBlur=4;X.textAlign='center';X.font='bold '+(r*.46|0)+'px Georgia';X.fillText(roll?1+(Math.random()*20|0):die,0,r*.2);X.restore();}
